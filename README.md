@@ -28,7 +28,7 @@ Everything runs **100% locally in your browser** using plain JavaScript—no ext
 ## 📁 Project Structure
 
 ```text
-animated-ASCII-portrait/
+animated-ASCII-/
 ├── index.html          # Main HTML entry point, welcome overlay, and floating controls
 ├── style.css           # Layout, themes (dark/paper), toast notifications, and control bar styles
 ├── animated-ascii.js   # Core ASCII conversion, canvas rendering, and animation engine
