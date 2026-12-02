@@ -1,0 +1,214 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050505;
+  color: #f3f4f6;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body[data-theme="paper"] {
+  background: #f2f2f2;
+  color: #111827;
+}
+
+#portrait {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Welcome overlay */
+#welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: rgba(5, 5, 5, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+#welcome[hidden] {
+  display: none;
+}
+
+body[data-theme="paper"] #welcome {
+  background: rgba(242, 242, 242, 0.78);
+}
+
+#welcome h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+#welcome p {
+  margin: 0 0 18px;
+  max-width: 520px;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+
+#welcome .small {
+  margin-top: 12px;
+  margin-bottom: 0;
+  font-size: 0.85rem;
+  opacity: 0.65;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #ffffff;
+  color: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+body[data-theme="paper"] .button {
+  background: #111827;
+  color: #ffffff;
+  border-color: rgba(17, 24, 39, 0.2);
+}
+
+/* Toast / calibration prompt */
+#toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  max-width: min(92vw, 640px);
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  background: rgba(18, 18, 22, 0.88);
+  color: #f9fafb;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+#toast[hidden] {
+  display: none;
+}
+
+#toast pre {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.45);
+  font-size: 0.78rem;
+  overflow-x: auto;
+}
+
+body[data-theme="paper"] #toast {
+  background: rgba(255, 255, 255, 0.9);
+  color: #111827;
+  border-color: rgba(17, 24, 39, 0.14);
+}
+
+body[data-theme="paper"] #toast pre {
+  background: rgba(17, 24, 39, 0.06);
+}
+
+/* Floating control bar */
+.ascii-controls {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(15, 15, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.ascii-controls button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f4f6;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.ascii-controls button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ascii-controls button:active {
+  transform: scale(0.96);
+}
+
+body[data-theme="paper"] .ascii-controls {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(15, 15, 18, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+body[data-theme="paper"] .ascii-controls button {
+  background: rgba(15, 15, 18, 0.05);
+  border-color: rgba(15, 15, 18, 0.14);
+  color: #111827;
+}
+
+body[data-theme="paper"] .ascii-controls button:hover {
+  background: rgba(15, 15, 18, 0.12);
+}
+
+@media (max-width: 480px) {
+  .ascii-controls {
+    bottom: 12px;
+    gap: 6px;
+    padding: 5px 8px;
+  }
+
+  .ascii-controls button {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+}
